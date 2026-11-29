@@ -1,0 +1,22 @@
+site_name: Humanoid Hardware Working Notes
+site_url: https://chun-mingyang.github.io/humanoid-working-note/
+
+theme:
+  name: readthedocs
+
+markdown_extensions:
+  - pymdownx.arithmatex:
+      generic: true
+
+nav:
+  - index.md
+  - watchdog.md      
+  - contact-detection.md
+  - velocity-estimation.md
+  # - kd-delay.md
+  # - motor-jitter.md
+  # - standing-balance.md
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
