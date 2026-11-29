@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://chun-mingyang.github.io/humanoid-working-note/standing-balance/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Standing Balance: Light and Heavy Model - Humanoid Hardware Working Notes</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Standing Balance: Light and Heavy Model";
+        var mkdocs_page_input_path = "standing-balance.md";
+        var mkdocs_page_url = "/humanoid-working-note/standing-balance/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Humanoid Hardware Working Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Hello Worlds!</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../watchdog/">What is Watchdogs?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../contact-detection/">How to Detect Contact?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../velocity-estimation/">How to Estimate Velocity?</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Humanoid Hardware Working Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Standing Balance: Light and Heavy Model</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="standing-balance-light-and-heavy-model">Standing Balance: Light and Heavy Model</h1>
+<p>The Unitree G1 stands on the ground under the whole-body controller. Two standing runs used the same command and the same settings, and differed only in the MuJoCo model that the controller loads. The model mass is also the mass used by the MPC.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Light model</th>
+<th>Heavy model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model mass</td>
+<td>33.34 kg</td>
+<td>39.02 kg</td>
+</tr>
+<tr>
+<td>Standing time analysed</td>
+<td>65 s</td>
+<td>71 s</td>
+</tr>
+</tbody>
+</table>
+<p>In both runs, both feet stayed on the ground, no solver failed, and no watchdog tripped.</p>
+<h2 id="result">Result</h2>
+<p><img alt="Pelvis shift to the left and left knee angle while standing, for the light and the heavy model" src="../figures/standing_test_light_vs_heavy.svg" /></p>
+<p>Time is measured from the moment the whole-body controller took over. The shift is computed from the leg joints, so it is the movement of the pelvis over the feet.</p>
+<ul>
+<li>With the light model, the robot stood still for about 24 s. The pelvis then moved about 27 mm to the left in four steps over 6.5 s and stayed there.</li>
+<li>With the heavy model, the pelvis settled 3 mm to the left in the first 5 s and then stayed within 1 mm.</li>
+</ul>
+<p>The light model also stands lower. Both knees are about 2° more bent than with the heavy model, and the pelvis is about 2 mm lower.</p>
+<p>The two recordings below show the robot from the front in each run. The robot faces the camera, so its left side is on the right of the picture.</p>
+<div style="display: flex; gap: 2%; margin-bottom: 24px;">
+  <figure style="width: 49%; margin: 0;">
+    <img src="../figures/light_model_drift.gif" alt="Front view of the robot standing with the light model: the pelvis shifts to the robot's left" style="width: 100%; aspect-ratio: 558 / 718; object-fit: cover; display: block;">
+    <figcaption>Light model: the pelvis shifts to the robot's left.</figcaption>
+  </figure>
+  <figure style="width: 49%; margin: 0;">
+    <img src="../figures/heavy_model_not_drift.gif" alt="Front view of the robot standing with the heavy model: the robot stays in place" style="width: 100%; aspect-ratio: 558 / 718; object-fit: cover; display: block;">
+    <figcaption>Heavy model: the robot stays in place.</figcaption>
+  </figure>
+</div>
+
+<h2 id="the-first-slip">The First Slip</h2>
+<p><img alt="The first slip with the light model: the left knee gives way, then the pelvis slides left" src="../figures/standing_test_first_slip.svg" /></p>
+<p>The shift is a slip in steps, not a steady drift. In the first step, the left knee bent about 0.7° in 0.4 s while the pelvis had moved sideways by less than 2 mm. The sideways slide of about 7 mm came in the half second after, once the knee had stopped. The right knee did not move.</p>
+<p>The order is therefore: the left knee gives way, then the pelvis slides to the left. Steps with pauses between them are what a joint held by friction does when it lets go and catches again.</p>
+<h2 id="likely-cause">Likely Cause</h2>
+<p><img alt="Front view of the robot with each model: with the light model the planned support is too small, the left knee sags and the pelvis slides left" src="../figures/standing_light_vs_heavy_with_humanoid.svg" /></p>
+<p>The force between the feet and the ground is always the real weight of the robot. What changes with the model is the force the controller plans, and with it the leg torque it sends. The motion in the illustration is exaggerated; the real shift was about 30 mm.</p>
+<p><img alt="Vertical force planned by the controller with each model, next to an earlier estimate of the robot weight" src="../figures/standing_test_planned_support.svg" /></p>
+<p>The controller plans 330 N with the light model and 383 N with the heavy model. An earlier estimate from a walking recording put the robot at roughly 37 to 41 kg. If that is right, the light model plans only about 81 to 90 % of the real weight, and joint friction has to carry the rest. The legs are under-supported, the left knee slowly sags, then gives way, and the pelvis slides after it.</p>
+<p>Two more observations hold for both runs. They do not explain the difference between the models, but they explain the direction and why the shift stays:</p>
+<ul>
+<li>The controller pushes the robot to the left with about 10 N all the time, in response to a small offset in the velocity estimate.</li>
+<li>Nothing in the controller pulls the pelvis back to the middle between the feet, so once it has slid, it stays there.</li>
+</ul>
+<p>The left knee is the one that gives way because the left foot stood about 3 cm in front of the right one, which leaves the left knee more bent and working harder.</p>
+<h2 id="how-sure-this-is">How Sure This Is</h2>
+<ul>
+<li><strong>Well supported:</strong> the shift is real and happens in steps, the left knee moves first, the light model stands lower, and the heavy model did not slip.</li>
+<li><strong>Supported but not proven:</strong> that the cause is too little planned support. It rests on one run per model and on a robot weight that was never measured directly.</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<ol>
+<li>Use the heavy model as the standard for standing.</li>
+<li>Repeat the comparison, with several runs per model.</li>
+<li>Weigh the robot with a scale under the feet.</li>
+</ol>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://chun-mingyang.github.io/humanoid-working-note/watchdog/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>What is Watchdogs? - Humanoid Hardware Working Notes</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "What is Watchdogs?";
+        var mkdocs_page_input_path = "watchdog.md";
+        var mkdocs_page_url = "/humanoid-working-note/watchdog/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Humanoid Hardware Working Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Hello Worlds!</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">What is Watchdogs?</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#joint-watchdog">Joint Watchdog</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#pelvis-watchdog">Pelvis Watchdog</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#hardware-experiments">Hardware Experiments</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#practical-insights">Practical Insights</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../contact-detection/">How to Detect Contact?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../velocity-estimation/">How to Estimate Velocity?</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Humanoid Hardware Working Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">What is Watchdogs?</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="what-is-watchdogs">What is Watchdogs?</h1>
+<p>Watchdogs monitor the robot's state and override the controller when unsafe conditions are detected. Two watchdogs are implemented: the joint watchdog and the pelvis watchdog.</p>
+<p><img alt="Watchdog chain" src="../figures/watchdog_chain.svg" /></p>
+<h2 id="joint-watchdog">Joint Watchdog</h2>
+<p>The joint watchdog monitors joint velocity and position tracking error. It triggers when either quantity exceeds its safety limit:</p>
+<div class="arithmatex">\[
+|\dot q_i| &gt; \dot q_{\max,i}
+\qquad\text{or}\qquad
+|q_{\mathrm{ref},i}-q_i| &gt; e_{\max,i}.
+\]</div>
+<p>The condition must persist for several consecutive control ticks to avoid false triggers caused by measurement noise.</p>
+<p><img alt="Joint watchdog" src="../figures/watchdog_joint_with_humanoid.svg" /></p>
+<p>Once triggered, the controller is overridden by a damping command that brakes joint motion.</p>
+<h2 id="pelvis-watchdog">Pelvis Watchdog</h2>
+<p>The pelvis watchdog monitors the robot's overall stability through pelvis tilt and height.</p>
+<p>It triggers when</p>
+<div class="arithmatex">\[
+\theta &gt; \theta_{\max}
+\qquad\text{or}\qquad
+h &lt; h_{\min}.
+\]</div>
+<p>Once triggered, the commanded torque is gradually reduced to zero.</p>
+<p><img alt="Pelvis watchdog" src="../figures/watchdog_pelvis_with_humanoid.svg" /></p>
+<p>The pelvis height check requires a meaningful ground reference and is therefore disabled while the robot is hanging.</p>
+<h2 id="hardware-experiments">Hardware Experiments</h2>
+<p>The watchdogs are tested by manually disturbing the robot while it hangs from a gantry. The robot is set to zero-torque mode while the watchdog program runs in the background. </p>
+<p>Swinging the arm or the leg (see below 1, 2) drives a joint velocity past its limit, which triggers the joint watchdog and activates damping. Tilting the whole robot past the tilt limit (see below 3) triggers the pelvis watchdog and releases the robot.</p>
+<p><img alt="Watchdog test by hand" src="../figures/watchdog_test_storyboard.svg" /></p>
+<p>Experiment Video:</p>
+<video controls muted playsinline preload="metadata" style="width: 100%; max-width: 720px;">
+  <source src="../videos/watchdog_test_highlights.mp4" type="video/mp4">
+</video>
+
+<h2 id="practical-insights">Practical Insights</h2>
+<p>Watchdogs are particularly important when working with hardware. Unlike in simulation, where we can afford to let the robot fall, hardware experiments have higher stakes. One way to accelerate hardware development is to reduce the mental pressure associated with the fear of damaging the robot. With well-designed watchdogs, we can experiment with greater confidence and interact physically with the robot when it is safe to do so. Such hands-on interactions often provide valuable engineering intuition.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href=".." class="btn btn-neutral float-left" title="Hello Worlds!"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../contact-detection/" class="btn btn-neutral float-right" title="How to Detect Contact?">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href=".." style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../contact-detection/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

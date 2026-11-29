@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://chun-mingyang.github.io/humanoid-working-note/velocity-estimation/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>How to Estimate Velocity? - Humanoid Hardware Working Notes</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "How to Estimate Velocity?";
+        var mkdocs_page_input_path = "velocity-estimation.md";
+        var mkdocs_page_url = "/humanoid-working-note/velocity-estimation/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Humanoid Hardware Working Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Hello Worlds!</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../watchdog/">What is Watchdogs?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../contact-detection/">How to Detect Contact?</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">How to Estimate Velocity?</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#odometry-based-estimation">Odometry-Based Estimation</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#complementary-filter">Complementary Filter</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#hardware-experiments">Hardware Experiments</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#practical-insights">Practical Insights</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Humanoid Hardware Working Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">How to Estimate Velocity?</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="how-to-estimate-velocity">How to Estimate Velocity?</h1>
+<p>Two approaches are explored for estimating pelvis velocity: leg odometry and a complementary filter combining leg odometry with IMU measurements.</p>
+<h2 id="odometry-based-estimation">Odometry-Based Estimation</h2>
+<p>Leg odometry estimates pelvis velocity by assuming that the stance foot is stationary.</p>
+<p>The velocity of the stance foot is</p>
+<div class="arithmatex">\[
+\mathbf v_{\mathrm{foot}}
+=
+\mathbf v_{\mathrm{pelvis}}
++
+J_{\omega}(q)\boldsymbol\omega_{\mathrm{pelvis}}
++
+J_j(q)\dot{\mathbf q}_j.
+\]</div>
+<p>Assuming zero stance foot velocity, the estimated pelvis velocity is</p>
+<div class="arithmatex">\[
+\hat{\mathbf v}_{\mathrm{odom}}
+=
+-\left(
+J_{\omega}(q)\boldsymbol\omega_{\mathrm{pelvis}}
++
+J_j(q)\dot{\mathbf q}_j
+\right).
+\]</div>
+<p><img alt="Odometry-based velocity estimation" src="../figures/velocity_odometry_with_humanoid.svg" /></p>
+<p>Limitation: the estimate may experience sudden jumps when the stance foot changes and become inaccurate when the stance foot slips.</p>
+<h2 id="complementary-filter">Complementary Filter</h2>
+<p>Another approach is to estimate velocity by integrating acceleration measured by the IMU. However, integration errors accumulate over time, resulting in velocity drift.</p>
+<p><img alt="Accelerometer integration" src="../figures/velocity_accelerometer_with_humanoid.svg" /></p>
+<p>A complementary filter combines accelerometer integration with leg odometry:</p>
+<div class="arithmatex">\[
+\hat{\mathbf v}[k]
+=
+(1-\alpha)
+\left(\hat{\mathbf v}[k-1]+\Delta t\,\mathbf a[k]\right)
++
+\alpha\,\hat{\mathbf v}_{\mathrm{odom}}[k].
+\]</div>
+<p>The accelerometer captures short-term motion, while leg odometry corrects long-term drift.</p>
+<p><img alt="Complementary filter" src="../figures/velocity_complementary_filter_with_humanoid.svg" /></p>
+<h2 id="hardware-experiments">Hardware Experiments</h2>
+<p>The robot is controlled through the Unitree high-level API and commanded to walk forward at 0.3 m/s. The estimation program runs in the background at the same time and does not affect the walking.</p>
+<p>Three velocity estimation methods are compared during forward walking:</p>
+<ul>
+<li>Raw odometry</li>
+<li>Low-pass filtered odometry</li>
+<li>Complementary filter</li>
+</ul>
+<p><strong>Velocity Estimation During Walking</strong></p>
+<p><img alt="Velocity estimation comparison" src="../figures/velocity_test_traces.svg" /></p>
+<p>Raw odometry exhibits sudden jumps at foot switches. Low-pass filtering reduces these jumps, while the complementary filter provides a smoother estimate.</p>
+<p><strong>Effect of Foot Switching</strong></p>
+<p><img alt="Velocity estimates around foot switches" src="../figures/velocity_test_foot_switches_lined_up.svg" /></p>
+<p>Aligning the velocity estimates around foot switches reveals how each method responds to changes in the stance foot.</p>
+<p><img alt="Velocity change by estimation method" src="../figures/velocity_test_jump_by_method.svg" /></p>
+<p>The typical velocity change within 20 ms of a foot switch is:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align: right;">Velocity Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raw odometry</td>
+<td style="text-align: right;">0.224 m/s</td>
+</tr>
+<tr>
+<td>Low-pass odometry</td>
+<td style="text-align: right;">0.082 m/s</td>
+</tr>
+<tr>
+<td>Complementary filter</td>
+<td style="text-align: right;">0.026 m/s</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Effect of Odometry Weight</strong></p>
+<p><img alt="Effect of odometry weight" src="../figures/velocity_test_jump_by_weight.svg" /></p>
+<p>Reducing the odometry weight decreases the disturbance caused by foot switching, but further reduction eventually provides no additional improvement.</p>
+<h2 id="practical-insights">Practical Insights</h2>
+<ul>
+<li>Leg odometry is sensitive to foot switching and foot slippage.</li>
+<li>Accelerometer integration provides continuous velocity estimates but suffers from accumulated drift.</li>
+<li>The complementary filter combines the strengths of both estimation methods.</li>
+<li>Selecting the odometry weight involves balancing foot-switch disturbances against drift correction.</li>
+<li>A smoother velocity estimate does not necessarily mean a more accurate estimate.</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../contact-detection/" class="btn btn-neutral float-left" title="How to Detect Contact?"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../contact-detection/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
