@@ -30,7 +30,7 @@ J_j(q)\dot{\mathbf q}_j
 \right).
 \]
 
-![Odometry-based velocity estimation](figures/velocity_odometry_with_humanoid.svg)
+![Odometry-based velocity estimation](../doc/velocity_odometry_with_humanoid.svg)
 
 Limitation: the estimate may experience sudden jumps when the stance foot changes and become inaccurate when the stance foot slips.
 
@@ -38,7 +38,7 @@ Limitation: the estimate may experience sudden jumps when the stance foot change
 
 Another approach is to estimate velocity by integrating acceleration measured by the IMU. However, integration errors accumulate over time, resulting in velocity drift.
 
-![Accelerometer integration](figures/velocity_accelerometer_with_humanoid.svg)
+![Accelerometer integration](../doc/velocity_accelerometer_with_humanoid.svg)
 
 A complementary filter combines accelerometer integration with leg odometry:
 
@@ -53,7 +53,7 @@ A complementary filter combines accelerometer integration with leg odometry:
 
 The accelerometer captures short-term motion, while leg odometry corrects long-term drift.
 
-![Complementary filter](figures/velocity_complementary_filter_with_humanoid.svg)
+![Complementary filter](../doc/velocity_complementary_filter_with_humanoid.svg)
 
 ## Hardware Experiments
 
@@ -67,17 +67,17 @@ Three velocity estimation methods are compared during forward walking:
 
 **Velocity Estimation During Walking**
 
-![Velocity estimation comparison](figures/velocity_test_traces.svg)
+![Velocity estimation comparison](../doc/velocity_test_traces.svg)
 
 Raw odometry exhibits sudden jumps at foot switches. Low-pass filtering reduces these jumps, while the complementary filter provides a smoother estimate.
 
 **Effect of Foot Switching**
 
-![Velocity estimates around foot switches](figures/velocity_test_foot_switches_lined_up.svg)
+![Velocity estimates around foot switches](../doc/velocity_test_foot_switches_lined_up.svg)
 
 Aligning the velocity estimates around foot switches reveals how each method responds to changes in the stance foot.
 
-![Velocity change by estimation method](figures/velocity_test_jump_by_method.svg)
+![Velocity change by estimation method](../doc/velocity_test_jump_by_method.svg)
 
 The typical velocity change within 20 ms of a foot switch is:
 
@@ -89,7 +89,7 @@ The typical velocity change within 20 ms of a foot switch is:
 
 **Effect of Odometry Weight**
 
-![Effect of odometry weight](figures/velocity_test_jump_by_weight.svg)
+![Effect of odometry weight](../doc/velocity_test_jump_by_weight.svg)
 
 Reducing the odometry weight decreases the disturbance caused by foot switching, but further reduction eventually provides no additional improvement.
 

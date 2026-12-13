@@ -8,7 +8,7 @@ Foot contact is estimated from the relative height of the feet, computed using j
 
 A foot is considered in contact when its clearance is below a certain threshold.
 
-![Kinematics-based contact detection](figures/kinematics_contact_detection_with_humanoid.svg)
+![Kinematics-based contact detection](../doc/kinematics_contact_detection_with_humanoid.svg)
 
 The fundamental limitation is that this method detects geometric proximity, not load. A foot below the height threshold is reported as in contact even when it carries no weight. And because height is measured relative to the lowest foot rather than the actual ground, the method cannot detect when both feet are airborne.
 ## Torque-Based Detection
@@ -23,7 +23,7 @@ J^\mathsf{T}F \approx g-\tau_{\mathrm{est}}.
 
 The estimated vertical ground reaction force is used to determine whether the foot is supporting a load.
 
-![Torque-based contact detection](figures/tau_est_contact_detection_with_humanoid.svg)
+![Torque-based contact detection](../doc/tau_est_contact_detection_with_humanoid.svg)
 
 Unlike kinematics-based detection, this approach relies on physical interaction rather than geometric proximity. 
 
@@ -34,19 +34,19 @@ The robot stood under the Unitree default controller while both contact detectio
 
 The experimenter moved the robot to the left until the right foot left the ground. Only the left foot was carrying the robot's weight.
 
-![Weight on the left foot](figures/contact_test_weight_on_left.svg)
+![Weight on the left foot](../doc/contact_test_weight_on_left.svg)
 
 **Weight on the Right Foot**
 
 The experimenter moved the robot to the right until the left foot left the ground. Only the right foot was carrying the robot's weight.
 
-![Weight on the right foot](figures/contact_test_weight_on_right.svg)
+![Weight on the right foot](../doc/contact_test_weight_on_right.svg)
 
 **Both Feet Airborne**
 
 The gantry lifted the robot until both feet left the ground. The experimenter then placed a foot under the robot's right foot.
 
-![Robot lifted off the floor](figures/contact_test_lifted.svg)
+![Robot lifted off the floor](../doc/contact_test_lifted.svg)
 
 
 ## Practical Insights

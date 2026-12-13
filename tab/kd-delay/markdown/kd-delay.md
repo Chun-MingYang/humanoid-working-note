@@ -9,7 +9,7 @@ A joint motor applies
 The \(k_d\) term is computed inside the motor from its own velocity measurement, and that measurement is always slightly late. The widget below shows what the delay does to the \(k_d\) torque. The joint velocity is modelled as a unit sine at frequency \(f\), and the \(k_d\) torque as \(-\sin(\theta - \varphi)\), where \(\varphi = 2\pi f \cdot \text{delay}\) is the lag.
 
 <div id="kd-delay-widget"></div>
-<script src="../javascripts/kd_delay_widget.js"></script>
+<script src="../../src/kd_delay_widget.js"></script>
 
 ## The Four Presets
 

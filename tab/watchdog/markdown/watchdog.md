@@ -2,7 +2,7 @@
 
 Watchdogs monitor the robot's state and override the controller when unsafe conditions are detected. Two watchdogs are implemented: the joint watchdog and the pelvis watchdog.
 
-![Watchdog chain](figures/watchdog_chain.svg)
+![Watchdog chain](../doc/watchdog_chain.svg)
 
 
 ## Joint Watchdog
@@ -18,7 +18,7 @@ The joint watchdog monitors joint velocity and position tracking error. It trigg
 The condition must persist for several consecutive control ticks to avoid false triggers caused by measurement noise.
 
 
-![Joint watchdog](figures/watchdog_joint_with_humanoid.svg)
+![Joint watchdog](../doc/watchdog_joint_with_humanoid.svg)
 
 Once triggered, the controller is overridden by a damping command that brakes joint motion.
 
@@ -36,7 +36,7 @@ h < h_{\min}.
 
 Once triggered, the commanded torque is gradually reduced to zero.
 
-![Pelvis watchdog](figures/watchdog_pelvis_with_humanoid.svg)
+![Pelvis watchdog](../doc/watchdog_pelvis_with_humanoid.svg)
 
 The pelvis height check requires a meaningful ground reference and is therefore disabled while the robot is hanging.
 
@@ -47,13 +47,13 @@ The watchdogs are tested by manually disturbing the robot while it hangs from a 
 
 Swinging the arm or the leg (see below 1, 2) drives a joint velocity past its limit, which triggers the joint watchdog and activates damping. Tilting the whole robot past the tilt limit (see below 3) triggers the pelvis watchdog and releases the robot.
 
-![Watchdog test by hand](figures/watchdog_test_storyboard.svg)
+![Watchdog test by hand](../doc/watchdog_test_storyboard.svg)
 
 Experiment Video:
 
 
 <video controls muted playsinline preload="metadata" style="width: 100%; max-width: 720px;">
-  <source src="../videos/watchdog_test_highlights.mp4" type="video/mp4">
+  <source src="../../doc/watchdog_test_highlights.mp4" type="video/mp4">
 </video>
 
 ## Practical Insights
