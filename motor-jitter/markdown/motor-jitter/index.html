@@ -3,22 +3,22 @@
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://chun-mingyang.github.io/humanoid-working-note/motor-jitter/" />
-      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://chun-mingyang.github.io/humanoid-working-note/motor-jitter/markdown/motor-jitter/" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
     <title>Motor Jitter Analysis - Humanoid Hardware Working Notes</title>
-    <link rel="stylesheet" href="../css/theme.css" />
-    <link rel="stylesheet" href="../css/theme_extra.css" />
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
     
       <script>
         // Current page data
         var mkdocs_page_name = "Motor Jitter Analysis";
-        var mkdocs_page_input_path = "motor-jitter.md";
-        var mkdocs_page_url = "/humanoid-working-note/motor-jitter/";
+        var mkdocs_page_input_path = "motor-jitter/markdown/motor-jitter.md";
+        var mkdocs_page_url = "/humanoid-working-note/motor-jitter/markdown/motor-jitter/";
       </script>
     
     <!--[if lt IE 9]>
-      <script src="../js/html5shiv.min.js"></script>
+      <script src="../../../js/html5shiv.min.js"></script>
     <![endif]-->
       <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
       <script>hljs.highlightAll();</script> 
@@ -30,9 +30,9 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
     <div class="wy-side-scroll">
       <div class="wy-side-nav-search">
-          <a href=".." class="icon icon-home"> Humanoid Hardware Working Notes
+          <a href="../../.." class="icon icon-home"> Humanoid Hardware Working Notes
         </a><div role="search">
-  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
       <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
   </form>
 </div>
@@ -40,19 +40,31 @@
 
       <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="..">Hello Worlds!</a>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Hello Worlds!</a>
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../watchdog/">What is Watchdogs?</a>
+                <li class="toctree-l1"><a class="reference internal" href="../../../watchdog/markdown/watchdog/">What is Watchdogs?</a>
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../contact-detection/">How to Detect Contact?</a>
+                <li class="toctree-l1"><a class="reference internal" href="../../../contact-detection/markdown/contact-detection/">How to Detect Contact?</a>
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../velocity-estimation/">How to Estimate Velocity?</a>
+                <li class="toctree-l1"><a class="reference internal" href="../../../velocity-estimation/markdown/velocity-estimation/">How to Estimate Velocity?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../noise-diagnosis/markdown/noise-diagnosis/">When Things Sound Wrong?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../gearbox-rattling/markdown/gearbox-rattling/">What Sound Do Engineers Fear Most?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../pd-gain-design/markdown/pd-gain-design/">How to design PD from mechanical principles?</a>
                 </li>
               </ul>
       </div>
@@ -62,13 +74,13 @@
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
       <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="..">Humanoid Hardware Working Notes</a>
+          <a href="../../..">Humanoid Hardware Working Notes</a>
         
       </nav>
       <div class="wy-nav-content">
         <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
   <ul class="wy-breadcrumbs">
-    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
       <li class="breadcrumb-item active">Motor Jitter Analysis</li>
     <li class="wy-breadcrumbs-aside">
     </li>
@@ -86,8 +98,8 @@
 <li><strong>Motor impedance gains.</strong> A position gain that is too large, or a velocity gain that is too small or too large. This study is pending.</li>
 </ul>
 <h2 id="case-1-jagged-pelvis-velocity-estimate">Case 1: Jagged Pelvis Velocity Estimate</h2>
-<p>The robot stood on the ground under the whole-body controller. During one stand, the <a href="../velocity-estimation/">complementary filter</a> of the pelvis velocity estimate was switched off and on again three times. With the filter off, the controller uses the low-pass leg odometry instead.</p>
-<p><img alt="Pelvis velocity estimate and joint velocity over the stand, with the three sections where the filter was off" src="../figures/jitter_test_pelvis_vs_joint_velocity.svg" /></p>
+<p>The robot stood on the ground under the whole-body controller. During one stand, the <a href="../../../velocity-estimation/markdown/velocity-estimation/">complementary filter</a> of the pelvis velocity estimate was switched off and on again three times. With the filter off, the controller uses the low-pass leg odometry instead.</p>
+<p><img alt="Pelvis velocity estimate and joint velocity over the stand, with the three sections where the filter was off" src="../../doc/jitter_test_pelvis_vs_joint_velocity.svg" /></p>
 <ul>
 <li>With the filter on, the pelvis velocity estimate and the joint velocity are both flat.</li>
 <li>Each time the filter was switched off, both turned jagged within 0.1 to 0.3 s.</li>
@@ -96,15 +108,15 @@
 <p>The speed of the leg joints was about 0.012 rad/s in the quiet state and 0.12 to 0.49 rad/s in the three sections with the filter off, which is 10 to 40 times larger.</p>
 <p>The clip below is a camera recording of the legs during this test. The legs jitter in two bursts, a short one and a long one. The trace under the picture is the leg motion measured from the video itself, with the bursts shaded.</p>
 <video controls muted playsinline preload="metadata" style="width: 100%; max-width: 720px;">
-  <source src="../videos/jitter_test_highlights.mp4" type="video/mp4">
+  <source src="../../doc/jitter_test_highlights.mp4" type="video/mp4">
 </video>
 
-<p><img alt="The first half second after one switch-off: the pelvis velocity estimate and the joint velocity start to oscillate together" src="../figures/jitter_test_switch_off_raw.svg" /></p>
+<p><img alt="The first half second after one switch-off: the pelvis velocity estimate and the joint velocity start to oscillate together" src="../../doc/jitter_test_switch_off_raw.svg" /></p>
 <p>After a switch-off, the pelvis velocity estimate and the joint velocity start to oscillate together and at the same frequency.</p>
 <h3 id="likely-mechanism">Likely Mechanism</h3>
-<p><img alt="Filter off: the velocity estimate comes from the leg joints, and the estimate and the leg torque feed each other" src="../figures/jitter_filter_off_with_humanoid.svg" /></p>
+<p><img alt="Filter off: the velocity estimate comes from the leg joints, and the estimate and the leg torque feed each other" src="../../doc/jitter_filter_off_with_humanoid.svg" /></p>
 <p>Without the complementary filter, the pelvis velocity comes from the leg joints. The controller turns that velocity into leg torque, the torque moves the leg joints, and the moving joints change the velocity estimate again. The loop feeds itself and the oscillation grows.</p>
-<p><img alt="Filter on: the fast part of the velocity comes from the accelerometer, and the robot stays quiet" src="../figures/jitter_filter_on_with_humanoid.svg" /></p>
+<p><img alt="Filter on: the fast part of the velocity comes from the accelerometer, and the robot stays quiet" src="../../doc/jitter_filter_on_with_humanoid.svg" /></p>
 <p>With the complementary filter, the fast part of the velocity comes from the accelerometer, and the leg joints only correct it slowly. The loop through the leg joints is cut, and the robot stays quiet.</p>
 <p>This mechanism fits the data, but it was not tested directly. The traces in the two illustrations are schematic.</p>
 <h3 id="limits">Limits</h3>
@@ -145,13 +157,13 @@
     
   </span>
 </div>
-    <script src="../js/jquery-3.6.0.min.js"></script>
-    <script>var base_url = "..";</script>
-    <script src="../js/theme_extra.js"></script>
-    <script src="../js/theme.js"></script>
-      <script src="../javascripts/mathjax.js"></script>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="../../../javascripts/mathjax.js"></script>
       <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-      <script src="../search/main.js"></script>
+      <script src="../../../search/main.js"></script>
     <script>
         jQuery(function () {
             SphinxRtdTheme.Navigation.enable(true);

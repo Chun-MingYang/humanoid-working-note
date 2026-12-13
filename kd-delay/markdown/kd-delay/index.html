@@ -3,22 +3,22 @@
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://chun-mingyang.github.io/humanoid-working-note/kd-delay/" />
-      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://chun-mingyang.github.io/humanoid-working-note/kd-delay/markdown/kd-delay/" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
     <title>Why a Late Velocity Turns Damping Into Pushing - Humanoid Hardware Working Notes</title>
-    <link rel="stylesheet" href="../css/theme.css" />
-    <link rel="stylesheet" href="../css/theme_extra.css" />
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
     
       <script>
         // Current page data
         var mkdocs_page_name = "Why a Late Velocity Turns Damping Into Pushing";
-        var mkdocs_page_input_path = "kd-delay.md";
-        var mkdocs_page_url = "/humanoid-working-note/kd-delay/";
+        var mkdocs_page_input_path = "kd-delay/markdown/kd-delay.md";
+        var mkdocs_page_url = "/humanoid-working-note/kd-delay/markdown/kd-delay/";
       </script>
     
     <!--[if lt IE 9]>
-      <script src="../js/html5shiv.min.js"></script>
+      <script src="../../../js/html5shiv.min.js"></script>
     <![endif]-->
       <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
       <script>hljs.highlightAll();</script> 
@@ -30,9 +30,9 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
     <div class="wy-side-scroll">
       <div class="wy-side-nav-search">
-          <a href=".." class="icon icon-home"> Humanoid Hardware Working Notes
+          <a href="../../.." class="icon icon-home"> Humanoid Hardware Working Notes
         </a><div role="search">
-  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
       <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
   </form>
 </div>
@@ -40,19 +40,31 @@
 
       <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="..">Hello Worlds!</a>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Hello Worlds!</a>
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../watchdog/">What is Watchdogs?</a>
+                <li class="toctree-l1"><a class="reference internal" href="../../../watchdog/markdown/watchdog/">What is Watchdogs?</a>
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../contact-detection/">How to Detect Contact?</a>
+                <li class="toctree-l1"><a class="reference internal" href="../../../contact-detection/markdown/contact-detection/">How to Detect Contact?</a>
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../velocity-estimation/">How to Estimate Velocity?</a>
+                <li class="toctree-l1"><a class="reference internal" href="../../../velocity-estimation/markdown/velocity-estimation/">How to Estimate Velocity?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../noise-diagnosis/markdown/noise-diagnosis/">When Things Sound Wrong?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../gearbox-rattling/markdown/gearbox-rattling/">What Sound Do Engineers Fear Most?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../pd-gain-design/markdown/pd-gain-design/">How to design PD from mechanical principles?</a>
                 </li>
               </ul>
       </div>
@@ -62,13 +74,13 @@
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
       <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="..">Humanoid Hardware Working Notes</a>
+          <a href="../../..">Humanoid Hardware Working Notes</a>
         
       </nav>
       <div class="wy-nav-content">
         <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
   <ul class="wy-breadcrumbs">
-    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
       <li class="breadcrumb-item active">Why a Late Velocity Turns Damping Into Pushing</li>
     <li class="wy-breadcrumbs-aside">
     </li>
@@ -85,7 +97,7 @@
 \]</div>
 <p>The <span class="arithmatex">\(k_d\)</span> term is computed inside the motor from its own velocity measurement, and that measurement is always slightly late. The widget below shows what the delay does to the <span class="arithmatex">\(k_d\)</span> torque. The joint velocity is modelled as a unit sine at frequency <span class="arithmatex">\(f\)</span>, and the <span class="arithmatex">\(k_d\)</span> torque as <span class="arithmatex">\(-\sin(\theta - \varphi)\)</span>, where <span class="arithmatex">\(\varphi = 2\pi f \cdot \text{delay}\)</span> is the lag.</p>
 <div id="kd-delay-widget"></div>
-<script src="../javascripts/kd_delay_widget.js"></script>
+<script src="../../src/kd_delay_widget.js"></script>
 
 <h2 id="the-four-presets">The Four Presets</h2>
 <p>Leave the velocity delay at 1.15 ms and press the presets in order.</p>
@@ -135,13 +147,13 @@ f \cdot \text{delay} = 0.25.
     
   </span>
 </div>
-    <script src="../js/jquery-3.6.0.min.js"></script>
-    <script>var base_url = "..";</script>
-    <script src="../js/theme_extra.js"></script>
-    <script src="../js/theme.js"></script>
-      <script src="../javascripts/mathjax.js"></script>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="../../../javascripts/mathjax.js"></script>
       <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-      <script src="../search/main.js"></script>
+      <script src="../../../search/main.js"></script>
     <script>
         jQuery(function () {
             SphinxRtdTheme.Navigation.enable(true);

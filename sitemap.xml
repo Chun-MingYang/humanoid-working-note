@@ -2,30 +2,54 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://chun-mingyang.github.io/humanoid-working-note/</loc>
-         <lastmod>2026-11-29</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
-         <loc>https://chun-mingyang.github.io/humanoid-working-note/contact-detection/</loc>
-         <lastmod>2026-11-29</lastmod>
+         <loc>https://chun-mingyang.github.io/humanoid-working-note/contact-detection/markdown/contact-detection/</loc>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
-         <loc>https://chun-mingyang.github.io/humanoid-working-note/kd-delay/</loc>
-         <lastmod>2026-11-29</lastmod>
+         <loc>https://chun-mingyang.github.io/humanoid-working-note/filter-delay/markdown/filter-delay/</loc>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
-         <loc>https://chun-mingyang.github.io/humanoid-working-note/motor-jitter/</loc>
-         <lastmod>2026-11-29</lastmod>
+         <loc>https://chun-mingyang.github.io/humanoid-working-note/gearbox-rattling/markdown/gearbox-rattling/</loc>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
-         <loc>https://chun-mingyang.github.io/humanoid-working-note/standing-balance/</loc>
-         <lastmod>2026-11-29</lastmod>
+         <loc>https://chun-mingyang.github.io/humanoid-working-note/kd-delay/markdown/kd-delay/</loc>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
-         <loc>https://chun-mingyang.github.io/humanoid-working-note/velocity-estimation/</loc>
-         <lastmod>2026-11-29</lastmod>
+         <loc>https://chun-mingyang.github.io/humanoid-working-note/knee-model/markdown/knee-model/</loc>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
-         <loc>https://chun-mingyang.github.io/humanoid-working-note/watchdog/</loc>
-         <lastmod>2026-11-29</lastmod>
+         <loc>https://chun-mingyang.github.io/humanoid-working-note/motor-jitter/markdown/motor-jitter/</loc>
+         <lastmod>2026-12-13</lastmod>
+    </url>
+    <url>
+         <loc>https://chun-mingyang.github.io/humanoid-working-note/noise-diagnosis/markdown/noise-diagnosis/</loc>
+         <lastmod>2026-12-13</lastmod>
+    </url>
+    <url>
+         <loc>https://chun-mingyang.github.io/humanoid-working-note/pd-gain-design/markdown/pd-gain-design/</loc>
+         <lastmod>2026-12-13</lastmod>
+    </url>
+    <url>
+         <loc>https://chun-mingyang.github.io/humanoid-working-note/standing-balance/markdown/standing-balance/</loc>
+         <lastmod>2026-12-13</lastmod>
+    </url>
+    <url>
+         <loc>https://chun-mingyang.github.io/humanoid-working-note/torque-split/markdown/torque-split/</loc>
+         <lastmod>2026-12-13</lastmod>
+    </url>
+    <url>
+         <loc>https://chun-mingyang.github.io/humanoid-working-note/velocity-estimation/markdown/velocity-estimation/</loc>
+         <lastmod>2026-12-13</lastmod>
+    </url>
+    <url>
+         <loc>https://chun-mingyang.github.io/humanoid-working-note/watchdog/markdown/watchdog/</loc>
+         <lastmod>2026-12-13</lastmod>
     </url>
 </urlset>

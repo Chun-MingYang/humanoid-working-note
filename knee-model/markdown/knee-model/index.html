@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://chun-mingyang.github.io/humanoid-working-note/knee-model/markdown/knee-model/" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>Knee Position and Velocity: Second-Order Model Against the Measurement - Humanoid Hardware Working Notes</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Knee Position and Velocity: Second-Order Model Against the Measurement";
+        var mkdocs_page_input_path = "knee-model/markdown/knee-model.md";
+        var mkdocs_page_url = "/humanoid-working-note/knee-model/markdown/knee-model/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Humanoid Hardware Working Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Hello Worlds!</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../watchdog/markdown/watchdog/">What is Watchdogs?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../contact-detection/markdown/contact-detection/">How to Detect Contact?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../velocity-estimation/markdown/velocity-estimation/">How to Estimate Velocity?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../noise-diagnosis/markdown/noise-diagnosis/">When Things Sound Wrong?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../gearbox-rattling/markdown/gearbox-rattling/">What Sound Do Engineers Fear Most?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../pd-gain-design/markdown/pd-gain-design/">How to design PD from mechanical principles?</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Humanoid Hardware Working Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Knee Position and Velocity: Second-Order Model Against the Measurement</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="knee-position-and-velocity-second-order-model-against-the-measurement">Knee Position and Velocity: Second-Order Model Against the Measurement</h1>
+<p>The two plots compare the measured left knee position and velocity from one march with the position and velocity predicted by a single-joint model. The model is</p>
+<div class="arithmatex">\[
+J\,\ddot q + K_d\,\dot q + K_p\,q = \tau_{\mathrm{ff}} + K_p\,q_{\mathrm{ref}} + K_d\,\dot q_{\mathrm{ref}}.
+\]</div>
+<p>The three terms on the right are the torques the controller asks for:</p>
+<ul>
+<li><strong>Feed-forward torque:</strong> <span class="arithmatex">\(\tau_{\mathrm{ff}}\)</span></li>
+<li><strong>Restoring torque:</strong> <span class="arithmatex">\(K_p\,q_{\mathrm{ref}}\)</span></li>
+<li><strong>Damping torque:</strong> <span class="arithmatex">\(K_d\,\dot q_{\mathrm{ref}}\)</span></li>
+</ul>
+<p>The recording supplies <span class="arithmatex">\(\tau_{\mathrm{ff}}\)</span>, <span class="arithmatex">\(q_{\mathrm{ref}}\)</span> and <span class="arithmatex">\(\dot q_{\mathrm{ref}}\)</span> exactly as they were sent to the motor. The sliders start at the gains used in the experiment, <span class="arithmatex">\(K_p = 99.1\)</span> N·m/rad and <span class="arithmatex">\(K_d = 6.309\)</span> N·m·s/rad. The inertia is fixed at <span class="arithmatex">\(J = 0.139\)</span> kg·m², the link inertia of the swinging shank and foot (0.114) plus the rotor armature (0.025). The model starts from the measured position and velocity. Move the Kp and Kd sliders to see how the modelled position and velocity change.</p>
+<p>The cutoff frequency slider low-passes the feed-forward torque <span class="arithmatex">\(\tau_{\mathrm{ff}}\)</span> before it drives the model, with a filter that adds no delay. It changes the model curves only; the measured curves stay raw. The zoom window slider moves a 1.5 s window, shaded in the top two rows and enlarged in the bottom two.</p>
+<div id="knee-model-widget" data-src="../../src/nov_30_exp_armature_gain_set_left_knee_model_inputs_during_march.csv" data-inertia="0.139" data-cutoff="9" data-zoom-start="5.3"></div>
+<script src="../../src/knee_model_widget.js"></script>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="../../../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

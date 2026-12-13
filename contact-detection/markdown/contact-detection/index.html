@@ -3,22 +3,22 @@
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://chun-mingyang.github.io/humanoid-working-note/contact-detection/" />
-      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://chun-mingyang.github.io/humanoid-working-note/contact-detection/markdown/contact-detection/" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
     <title>How to Detect Contact? - Humanoid Hardware Working Notes</title>
-    <link rel="stylesheet" href="../css/theme.css" />
-    <link rel="stylesheet" href="../css/theme_extra.css" />
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
     
       <script>
         // Current page data
         var mkdocs_page_name = "How to Detect Contact?";
-        var mkdocs_page_input_path = "contact-detection.md";
-        var mkdocs_page_url = "/humanoid-working-note/contact-detection/";
+        var mkdocs_page_input_path = "contact-detection/markdown/contact-detection.md";
+        var mkdocs_page_url = "/humanoid-working-note/contact-detection/markdown/contact-detection/";
       </script>
     
     <!--[if lt IE 9]>
-      <script src="../js/html5shiv.min.js"></script>
+      <script src="../../../js/html5shiv.min.js"></script>
     <![endif]-->
       <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
       <script>hljs.highlightAll();</script> 
@@ -30,9 +30,9 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
     <div class="wy-side-scroll">
       <div class="wy-side-nav-search">
-          <a href=".." class="icon icon-home"> Humanoid Hardware Working Notes
+          <a href="../../.." class="icon icon-home"> Humanoid Hardware Working Notes
         </a><div role="search">
-  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
       <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
   </form>
 </div>
@@ -40,11 +40,11 @@
 
       <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="..">Hello Worlds!</a>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Hello Worlds!</a>
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../watchdog/">What is Watchdogs?</a>
+                <li class="toctree-l1"><a class="reference internal" href="../../../watchdog/markdown/watchdog/">What is Watchdogs?</a>
                 </li>
               </ul>
               <ul class="current">
@@ -62,7 +62,19 @@
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../velocity-estimation/">How to Estimate Velocity?</a>
+                <li class="toctree-l1"><a class="reference internal" href="../../../velocity-estimation/markdown/velocity-estimation/">How to Estimate Velocity?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../noise-diagnosis/markdown/noise-diagnosis/">When Things Sound Wrong?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../gearbox-rattling/markdown/gearbox-rattling/">What Sound Do Engineers Fear Most?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../pd-gain-design/markdown/pd-gain-design/">How to design PD from mechanical principles?</a>
                 </li>
               </ul>
       </div>
@@ -72,13 +84,13 @@
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
       <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="..">Humanoid Hardware Working Notes</a>
+          <a href="../../..">Humanoid Hardware Working Notes</a>
         
       </nav>
       <div class="wy-nav-content">
         <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
   <ul class="wy-breadcrumbs">
-    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
       <li class="breadcrumb-item active">How to Detect Contact?</li>
     <li class="wy-breadcrumbs-aside">
     </li>
@@ -93,7 +105,7 @@
 <h2 id="kinematics-based-detection">Kinematics-Based Detection</h2>
 <p>Foot contact is estimated from the relative height of the feet, computed using joint encoder measurements and pelvis orientation.</p>
 <p>A foot is considered in contact when its clearance is below a certain threshold.</p>
-<p><img alt="Kinematics-based contact detection" src="../figures/kinematics_contact_detection_with_humanoid.svg" /></p>
+<p><img alt="Kinematics-based contact detection" src="../../doc/kinematics_contact_detection_with_humanoid.svg" /></p>
 <p>The fundamental limitation is that this method detects geometric proximity, not load. A foot below the height threshold is reported as in contact even when it carries no weight. And because height is measured relative to the lowest foot rather than the actual ground, the method cannot detect when both feet are airborne.</p>
 <h2 id="torque-based-detection">Torque-Based Detection</h2>
 <p>Foot contact is estimated from the ground reaction force inferred from motor torque measurements.</p>
@@ -102,19 +114,19 @@
 J^\mathsf{T}F \approx g-\tau_{\mathrm{est}}.
 \]</div>
 <p>The estimated vertical ground reaction force is used to determine whether the foot is supporting a load.</p>
-<p><img alt="Torque-based contact detection" src="../figures/tau_est_contact_detection_with_humanoid.svg" /></p>
+<p><img alt="Torque-based contact detection" src="../../doc/tau_est_contact_detection_with_humanoid.svg" /></p>
 <p>Unlike kinematics-based detection, this approach relies on physical interaction rather than geometric proximity. </p>
 <h2 id="hardware-experiments">Hardware Experiments</h2>
 <p>The robot stood under the Unitree default controller while both contact detection programs ran at the same time on the same sensor data. An experimenter moved the robot through three conditions: weight manually shifted onto the left foot, weight manually shifted onto the right foot, and lifted off the floor by a gantry with both feet in the air. In each condition, the contact flags reported by the two methods were compared against the known loading condition.</p>
 <p><strong>Weight on the Left Foot</strong></p>
 <p>The experimenter moved the robot to the left until the right foot left the ground. Only the left foot was carrying the robot's weight.</p>
-<p><img alt="Weight on the left foot" src="../figures/contact_test_weight_on_left.svg" /></p>
+<p><img alt="Weight on the left foot" src="../../doc/contact_test_weight_on_left.svg" /></p>
 <p><strong>Weight on the Right Foot</strong></p>
 <p>The experimenter moved the robot to the right until the left foot left the ground. Only the right foot was carrying the robot's weight.</p>
-<p><img alt="Weight on the right foot" src="../figures/contact_test_weight_on_right.svg" /></p>
+<p><img alt="Weight on the right foot" src="../../doc/contact_test_weight_on_right.svg" /></p>
 <p><strong>Both Feet Airborne</strong></p>
 <p>The gantry lifted the robot until both feet left the ground. The experimenter then placed a foot under the robot's right foot.</p>
-<p><img alt="Robot lifted off the floor" src="../figures/contact_test_lifted.svg" /></p>
+<p><img alt="Robot lifted off the floor" src="../../doc/contact_test_lifted.svg" /></p>
 <h2 id="practical-insights">Practical Insights</h2>
 <ul>
 <li>Torque-based detection is more trustworthy than kinematics-based detection, at least for locomotion.</li>
@@ -124,8 +136,8 @@ J^\mathsf{T}F \approx g-\tau_{\mathrm{est}}.
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../watchdog/" class="btn btn-neutral float-left" title="What is Watchdogs?"><span class="icon icon-circle-arrow-left"></span> Previous</a>
-        <a href="../velocity-estimation/" class="btn btn-neutral float-right" title="How to Estimate Velocity?">Next <span class="icon icon-circle-arrow-right"></span></a>
+        <a href="../../../watchdog/markdown/watchdog/" class="btn btn-neutral float-left" title="What is Watchdogs?"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../../velocity-estimation/markdown/velocity-estimation/" class="btn btn-neutral float-right" title="How to Estimate Velocity?">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>
@@ -148,20 +160,20 @@ J^\mathsf{T}F \approx g-\tau_{\mathrm{est}}.
   <span class="rst-current-version" data-toggle="rst-current-version">
     
     
-      <span><a href="../watchdog/" style="color: #fcfcfc">&laquo; Previous</a></span>
+      <span><a href="../../../watchdog/markdown/watchdog/" style="color: #fcfcfc">&laquo; Previous</a></span>
     
     
-      <span><a href="../velocity-estimation/" style="color: #fcfcfc">Next &raquo;</a></span>
+      <span><a href="../../../velocity-estimation/markdown/velocity-estimation/" style="color: #fcfcfc">Next &raquo;</a></span>
     
   </span>
 </div>
-    <script src="../js/jquery-3.6.0.min.js"></script>
-    <script>var base_url = "..";</script>
-    <script src="../js/theme_extra.js"></script>
-    <script src="../js/theme.js"></script>
-      <script src="../javascripts/mathjax.js"></script>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="../../../javascripts/mathjax.js"></script>
       <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-      <script src="../search/main.js"></script>
+      <script src="../../../search/main.js"></script>
     <script>
         jQuery(function () {
             SphinxRtdTheme.Navigation.enable(true);
